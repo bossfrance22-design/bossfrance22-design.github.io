@@ -1,0 +1,1590 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ItsFrances (bossfrance22-design) — Developer Portfolio</title>
+  <meta name="description" content="Personal GitHub profile and developer portfolio of ItsFrances (@bossfrance22-design) — Android & Kotlin developer, kernel & LSPosed tinkerer, Geode SDK C++ modder, and motion graphics creator." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-base: #09090b;
+      --bg-surface: #0d1117;
+      --bg-card: rgba(17, 20, 27, 0.78);
+      --border: #27272a;
+      --border-hover: rgba(6, 182, 212, 0.45);
+      --text-primary: #f4f4f5;
+      --text-secondary: #a1a1aa;
+      --text-muted: #71717a;
+      --cyan: #06b6d4;
+      --cyan-glow: rgba(6, 182, 212, 0.16);
+      --emerald: #10b981;
+      --emerald-glow: rgba(16, 185, 129, 0.18);
+      --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-display: 'Space Grotesk', 'Inter', sans-serif;
+      --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+      --radius-lg: 16px;
+      --radius-md: 12px;
+      --radius-sm: 8px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      background-color: var(--bg-base);
+      color: var(--text-primary);
+      font-family: var(--font-sans);
+      line-height: 1.6;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Subtle Engineering Grid Background + Radial Ambient Glow */
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      background-image:
+        linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+      background-size: 44px 44px;
+      mask-image: radial-gradient(ellipse 80% 70% at 50% 20%, #000 35%, transparent 100%);
+      -webkit-mask-image: radial-gradient(ellipse 80% 70% at 50% 20%, #000 35%, transparent 100%);
+      pointer-events: none;
+      z-index: -2;
+    }
+
+    body::after {
+      content: "";
+      position: fixed;
+      top: -180px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 900px;
+      height: 520px;
+      background: radial-gradient(circle, rgba(6, 182, 212, 0.11) 0%, rgba(16, 185, 129, 0.06) 45%, transparent 72%);
+      filter: blur(60px);
+      pointer-events: none;
+      z-index: -1;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button {
+      font-family: inherit;
+      cursor: pointer;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* Navbar */
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      background: rgba(9, 9, 11, 0.78);
+      border-bottom: 1px solid rgba(39, 39, 42, 0.75);
+    }
+
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 68px;
+      gap: 16px;
+    }
+
+    .brand {
+      font-family: var(--font-mono);
+      font-size: 0.95rem;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--text-primary);
+      letter-spacing: -0.02em;
+    }
+
+    .brand-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--emerald);
+      box-shadow: 0 0 10px var(--emerald);
+      animation: pulse 2.2s infinite;
+    }
+
+    .brand span.prompt {
+      color: var(--cyan);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      font-size: 0.875rem;
+      color: var(--text-secondary);
+      transition: color 0.2s ease;
+    }
+
+    .nav-links a:hover {
+      color: var(--text-primary);
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .btn-github-nav {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 14px;
+      border-radius: var(--radius-sm);
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--border);
+      font-size: 0.82rem;
+      font-weight: 500;
+      font-family: var(--font-mono);
+      transition: all 0.2s ease;
+    }
+
+    .btn-github-nav:hover {
+      border-color: var(--cyan);
+      background: var(--cyan-glow);
+      color: #fff;
+    }
+
+    .mobile-menu-btn {
+      display: none;
+      background: transparent;
+      border: 1px solid var(--border);
+      color: var(--text-primary);
+      border-radius: 8px;
+      padding: 6px 10px;
+      font-family: var(--font-mono);
+      font-size: 0.82rem;
+    }
+
+    /* Mobile Drawer */
+    .mobile-nav {
+      display: none;
+      border-bottom: 1px solid var(--border);
+      background: rgba(13, 17, 23, 0.96);
+      padding: 16px 24px 20px;
+    }
+
+    .mobile-nav.open {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .mobile-nav a {
+      font-size: 0.95rem;
+      color: var(--text-secondary);
+      padding: 6px 0;
+    }
+
+    /* Hero Section */
+    .hero {
+      padding: 72px 0 64px;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.12fr 0.88fr;
+      gap: 40px;
+      align-items: center;
+    }
+
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: rgba(16, 185, 129, 0.08);
+      border: 1px solid rgba(16, 185, 129, 0.28);
+      color: #6ee7b7;
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      margin-bottom: 22px;
+    }
+
+    .status-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--emerald);
+      box-shadow: 0 0 8px var(--emerald);
+      animation: pulse 2s infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.55; transform: scale(0.9); }
+    }
+
+    .hero-title {
+      font-family: var(--font-display);
+      font-size: clamp(2.2rem, 4.4vw, 3.6rem);
+      font-weight: 700;
+      line-height: 1.1;
+      letter-spacing: -0.03em;
+      margin-bottom: 12px;
+    }
+
+    .hero-aka {
+      display: inline-block;
+      background: linear-gradient(90deg, var(--cyan), var(--emerald));
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .typewriter-row {
+      font-family: var(--font-mono);
+      font-size: clamp(0.98rem, 1.8vw, 1.2rem);
+      color: var(--cyan);
+      min-height: 1.8em;
+      margin-bottom: 20px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .cursor {
+      display: inline-block;
+      width: 9px;
+      height: 1.15em;
+      background: var(--emerald);
+      animation: blink 1s step-end infinite;
+      vertical-align: middle;
+    }
+
+    @keyframes blink {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0; }
+    }
+
+    .hero-bio {
+      color: var(--text-secondary);
+      font-size: 1rem;
+      max-width: 560px;
+      margin-bottom: 30px;
+      line-height: 1.72;
+    }
+
+    .hero-bio strong {
+      color: var(--text-primary);
+      font-weight: 500;
+    }
+
+    .hero-cta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-bottom: 28px;
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 12px 22px;
+      border-radius: var(--radius-sm);
+      background: linear-gradient(135deg, var(--cyan), #0891b2);
+      color: #03151a;
+      font-weight: 600;
+      font-size: 0.92rem;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      box-shadow: 0 8px 28px rgba(6, 182, 212, 0.25);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 32px rgba(6, 182, 212, 0.35);
+    }
+
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 12px 22px;
+      border-radius: var(--radius-sm);
+      background: rgba(255, 255, 255, 0.04);
+      color: var(--text-primary);
+      font-weight: 500;
+      font-size: 0.92rem;
+      border: 1px solid var(--border);
+      transition: all 0.2s ease;
+    }
+
+    .btn-secondary:hover {
+      border-color: rgba(255, 255, 255, 0.25);
+      background: rgba(255, 255, 255, 0.08);
+      transform: translateY(-2px);
+    }
+
+    .hero-stats {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 24px;
+      padding-top: 18px;
+      border-top: 1px solid rgba(39, 39, 42, 0.7);
+    }
+
+    .stat-item {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .stat-val {
+      font-family: var(--font-mono);
+      font-size: 1.05rem;
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+
+    .stat-lbl {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
+    /* Interactive Terminal Widget */
+    .terminal-card {
+      background: rgba(13, 17, 23, 0.92);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55), 0 0 0 1px rgba(255, 255, 255, 0.03) inset;
+    }
+
+    .terminal-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px 16px;
+      background: rgba(255, 255, 255, 0.025);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .terminal-dots {
+      display: flex;
+      gap: 7px;
+    }
+
+    .terminal-dots span {
+      width: 11px;
+      height: 11px;
+      border-radius: 50%;
+    }
+
+    .dot-r { background: #ef4444; }
+    .dot-y { background: #f59e0b; }
+    .dot-g { background: #10b981; }
+
+    .terminal-title {
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      color: var(--text-muted);
+    }
+
+    .terminal-body {
+      padding: 16px;
+      height: 310px;
+      overflow-y: auto;
+      font-family: var(--font-mono);
+      font-size: 0.82rem;
+      line-height: 1.62;
+      color: #d4d4d8;
+    }
+
+    .terminal-body::-webkit-scrollbar {
+      width: 6px;
+    }
+    .terminal-body::-webkit-scrollbar-thumb {
+      background: #27272a;
+      border-radius: 3px;
+    }
+
+    .term-line {
+      margin-bottom: 8px;
+      word-break: break-word;
+    }
+
+    .term-prompt { color: var(--emerald); }
+    .term-cmd { color: #f4f4f5; }
+    .term-cyan { color: var(--cyan); }
+    .term-muted { color: var(--text-muted); }
+    .term-warn { color: #fbbf24; }
+
+    .terminal-input-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 16px;
+      border-top: 1px solid var(--border);
+      background: rgba(9, 9, 11, 0.65);
+    }
+
+    .terminal-input-row span {
+      font-family: var(--font-mono);
+      font-size: 0.82rem;
+      color: var(--emerald);
+      white-space: nowrap;
+    }
+
+    .terminal-input {
+      flex: 1;
+      background: transparent;
+      border: none;
+      outline: none;
+      color: #f4f4f5;
+      font-family: var(--font-mono);
+      font-size: 0.82rem;
+    }
+
+    .terminal-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      padding: 10px 14px 12px;
+      background: rgba(9, 9, 11, 0.45);
+      border-top: 1px solid rgba(39, 39, 42, 0.6);
+    }
+
+    .chip-btn {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      padding: 4px 9px;
+      border-radius: 6px;
+      background: rgba(6, 182, 212, 0.08);
+      border: 1px solid rgba(6, 182, 212, 0.25);
+      color: #67e8f9;
+      transition: all 0.15s ease;
+    }
+
+    .chip-btn:hover {
+      background: rgba(6, 182, 212, 0.2);
+      border-color: var(--cyan);
+      color: #fff;
+    }
+
+    /* Sections */
+    section {
+      padding: 72px 0;
+    }
+
+    .section-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 34px;
+    }
+
+    .section-tag {
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      color: var(--cyan);
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      margin-bottom: 8px;
+      display: block;
+    }
+
+    .section-title {
+      font-family: var(--font-display);
+      font-size: clamp(1.65rem, 2.8vw, 2.25rem);
+      font-weight: 700;
+      letter-spacing: -0.025em;
+    }
+
+    .section-desc {
+      color: var(--text-secondary);
+      font-size: 0.95rem;
+      max-width: 560px;
+      margin-top: 6px;
+    }
+
+    /* Filter Tabs */
+    .filter-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      background: rgba(13, 17, 23, 0.75);
+      padding: 5px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+    }
+
+    .filter-tab {
+      padding: 7px 14px;
+      border-radius: 7px;
+      font-size: 0.82rem;
+      font-family: var(--font-mono);
+      background: transparent;
+      border: none;
+      color: var(--text-secondary);
+      transition: all 0.2s ease;
+    }
+
+    .filter-tab:hover {
+      color: var(--text-primary);
+    }
+
+    .filter-tab.active {
+      background: rgba(6, 182, 212, 0.16);
+      color: #67e8f9;
+      box-shadow: 0 0 0 1px rgba(6, 182, 212, 0.35) inset;
+    }
+
+    /* Spotlight Glassmorphic Cards */
+    .spotlight-card {
+      position: relative;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .spotlight-card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(
+        420px circle at var(--mouse-x, 50%) var(--mouse-y, 50%),
+        rgba(6, 182, 212, 0.12),
+        transparent 55%
+      );
+      opacity: 0;
+      transition: opacity 0.25s ease;
+      pointer-events: none;
+    }
+
+    .spotlight-card:hover {
+      transform: translateY(-4px);
+      border-color: var(--border-hover);
+      box-shadow: 0 16px 36px rgba(0, 0, 0, 0.35);
+    }
+
+    .spotlight-card:hover::before {
+      opacity: 1;
+    }
+
+    /* Projects Grid */
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+
+    .project-card {
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .project-card.hidden {
+      display: none;
+    }
+
+    .project-card.featured {
+      grid-column: span 2;
+    }
+
+    .project-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .project-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      background: rgba(6, 182, 212, 0.1);
+      border: 1px solid rgba(6, 182, 212, 0.28);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--cyan);
+      font-family: var(--font-mono);
+      font-size: 0.9rem;
+      font-weight: 600;
+      flex-shrink: 0;
+    }
+
+    .project-badge {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(16, 185, 129, 0.1);
+      border: 1px solid rgba(16, 185, 129, 0.28);
+      color: #6ee7b7;
+      white-space: nowrap;
+    }
+
+    .project-badge.lab {
+      background: rgba(6, 182, 212, 0.1);
+      border-color: rgba(6, 182, 212, 0.28);
+      color: #67e8f9;
+    }
+
+    .project-title {
+      font-family: var(--font-display);
+      font-size: 1.2rem;
+      font-weight: 600;
+      letter-spacing: -0.015em;
+      color: var(--text-primary);
+    }
+
+    .project-repo {
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .project-desc {
+      font-size: 0.92rem;
+      color: var(--text-secondary);
+      line-height: 1.62;
+      flex: 1;
+    }
+
+    .tag-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      margin-top: 4px;
+    }
+
+    .tag {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      padding: 4px 9px;
+      border-radius: 6px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      color: #d4d4d8;
+    }
+
+    /* Bento Grid: Stack & Hardware */
+    .bento-grid {
+      display: grid;
+      grid-template-columns: repeat(12, 1fr);
+      gap: 20px;
+    }
+
+    .bento-card {
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .bento-6 { grid-column: span 6; }
+    .bento-5 { grid-column: span 5; }
+    .bento-7 { grid-column: span 7; }
+
+    .bento-label {
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      color: var(--emerald);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+
+    .bento-title {
+      font-family: var(--font-display);
+      font-size: 1.15rem;
+      font-weight: 600;
+    }
+
+    .pill-cloud {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .skill-pill {
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      padding: 6px 12px;
+      border-radius: 8px;
+      background: rgba(13, 17, 23, 0.9);
+      border: 1px solid var(--border);
+      color: var(--text-primary);
+      transition: border-color 0.2s ease, color 0.2s ease;
+    }
+
+    .skill-pill:hover {
+      border-color: var(--cyan);
+      color: #67e8f9;
+    }
+
+    .hw-list {
+      display: grid;
+      gap: 10px;
+    }
+
+    .hw-item {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      padding: 11px 14px;
+      border-radius: 10px;
+      background: rgba(9, 9, 11, 0.65);
+      border: 1px solid rgba(39, 39, 42, 0.8);
+    }
+
+    .hw-name {
+      font-family: var(--font-mono);
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+
+    .hw-spec {
+      font-size: 0.82rem;
+      color: var(--text-secondary);
+    }
+
+    /* Timeline */
+    .timeline {
+      position: relative;
+      display: grid;
+      gap: 18px;
+      padding-left: 26px;
+    }
+
+    .timeline::before {
+      content: "";
+      position: absolute;
+      left: 7px;
+      top: 8px;
+      bottom: 8px;
+      width: 2px;
+      background: linear-gradient(to bottom, var(--cyan), var(--emerald), rgba(39, 39, 42, 0.4));
+    }
+
+    .timeline-item {
+      position: relative;
+      padding: 20px 24px;
+    }
+
+    .timeline-dot {
+      position: absolute;
+      left: -25px;
+      top: 24px;
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      background: var(--bg-base);
+      border: 2px solid var(--cyan);
+      box-shadow: 0 0 12px rgba(6, 182, 212, 0.55);
+    }
+
+    .timeline-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 6px;
+    }
+
+    .timeline-date {
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      padding: 3px 9px;
+      border-radius: 6px;
+      background: rgba(6, 182, 212, 0.1);
+      color: #67e8f9;
+      border: 1px solid rgba(6, 182, 212, 0.25);
+    }
+
+    .timeline-cat {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: var(--emerald);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+
+    .timeline-title {
+      font-family: var(--font-display);
+      font-size: 1.12rem;
+      font-weight: 600;
+      margin-bottom: 4px;
+    }
+
+    .timeline-desc {
+      font-size: 0.92rem;
+      color: var(--text-secondary);
+      line-height: 1.62;
+    }
+
+    /* Socials / Contact */
+    .socials-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+    }
+
+    .social-card {
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .social-platform {
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      color: var(--cyan);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+
+    .social-handle {
+      font-family: var(--font-display);
+      font-size: 1.05rem;
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+
+    .social-note {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    /* Footer */
+    footer {
+      border-top: 1px solid rgba(39, 39, 42, 0.75);
+      padding: 32px 0 42px;
+      margin-top: 24px;
+    }
+
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    .footer-inner span.accent {
+      color: var(--emerald);
+    }
+
+    /* Scroll Reveal */
+    .reveal {
+      opacity: 0;
+      transform: translateY(22px);
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Responsive Breakpoints */
+    @media (max-width: 960px) {
+      .hero-grid {
+        grid-template-columns: 1fr;
+      }
+      .projects-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .project-card.featured {
+        grid-column: span 2;
+      }
+      .bento-6, .bento-5, .bento-7 {
+        grid-column: span 12;
+      }
+      .socials-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 720px) {
+      .nav-links, .nav-actions .btn-github-nav {
+        display: none;
+      }
+      .mobile-menu-btn {
+        display: inline-flex;
+      }
+      .hero {
+        padding: 48px 0 40px;
+      }
+      .projects-grid {
+        grid-template-columns: 1fr;
+      }
+      .project-card.featured {
+        grid-column: span 1;
+      }
+      .socials-grid {
+        grid-template-columns: 1fr;
+      }
+      .section-head {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Sticky Top Navbar -->
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="#top" class="brand">
+        <span class="brand-dot" aria-hidden="true"></span>
+        <span>ItsFrances<span class="prompt">/@bossfrance22-design</span></span>
+      </a>
+
+      <ul class="nav-links">
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#stack">Lab &amp; Stack</a></li>
+        <li><a href="#terminal">Terminal</a></li>
+        <li><a href="#contact">Socials</a></li>
+      </ul>
+
+      <div class="nav-actions">
+        <a href="https://github.com/bossfrance22-design" target="_blank" rel="noopener noreferrer" class="btn-github-nav">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.55 0-.27-.01-1.17-.02-2.12-3.2.7-3.88-1.36-3.88-1.36-.52-1.33-1.28-1.68-1.28-1.68-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.18 1.76 1.18 1.03 1.76 2.69 1.25 3.35.96.1-.74.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.28 1.18-3.09-.12-.29-.51-1.46.11-3.04 0 0 .97-.31 3.17 1.18a10.98 10.98 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.62 1.58.23 2.75.11 3.04.74.81 1.18 1.83 1.18 3.09 0 4.41-2.69 5.39-5.26 5.67.41.36.78 1.06.78 2.13 0 1.54-.01 2.78-.01 3.16 0 .31.21.67.8.55A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/>
+          </svg>
+          Open to collabs
+        </a>
+        <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Toggle Menu">menu</button>
+      </div>
+    </div>
+    <nav class="mobile-nav" id="mobileNav" aria-label="Mobile Navigation">
+      <a href="#projects">Projects</a>
+      <a href="#stack">Lab &amp; Stack</a>
+      <a href="#terminal">Terminal</a>
+      <a href="#contact">Socials</a>
+      <a href="https://github.com/bossfrance22-design" target="_blank" rel="noopener noreferrer" style="color: var(--cyan); font-family: var(--font-mono);">↗ GitHub Profile</a>
+    </nav>
+  </header>
+
+  <main id="top">
+    <!-- Hero Section -->
+    <section class="hero" id="about">
+      <div class="container hero-grid">
+        <div>
+          <div class="status-pill">
+            <span class="status-dot" aria-hidden="true"></span>
+            <span>Open to collabs • @bossfrance22-design</span>
+          </div>
+
+          <h1 class="hero-title">
+            ItsFrances
+          </h1>
+
+          <div class="typewriter-row" aria-live="polite">
+            <span style="color: var(--emerald);">&gt;</span>
+            <span id="typewriterText">Android &amp; Kotlin Developer</span>
+            <span class="cursor" aria-hidden="true"></span>
+          </div>
+
+          <p class="hero-bio">
+            Developer focused on <strong>Android &amp; CameraX engineering</strong>, low-level kernel &amp; LSPosed tinkering, and <strong>C++ game modding</strong> with the Geode SDK. When I'm not compiling modules or building camera pipelines, I'm crafting manual keyframe velocity edits or playing the Caro-Kann on Chess.com.
+          </p>
+
+          <div class="hero-cta">
+            <a href="#projects" class="btn-primary">Explore Projects ↓</a>
+            <a href="https://github.com/bossfrance22-design" target="_blank" rel="noopener noreferrer" class="btn-secondary">
+              GitHub @bossfrance22-design ↗
+            </a>
+          </div>
+
+          <div class="hero-stats">
+            <div class="stat-item">
+              <span class="stat-val">ProCamera v1.0</span>
+              <span class="stat-lbl">GitHub Repo Focus</span>
+            </div>
+            <div class="stat-item">
+              <span class="stat-val">Kotlin / C++ / Shell</span>
+              <span class="stat-lbl">Core Stack</span>
+            </div>
+            <div class="stat-item">
+              <span class="stat-val">KernelSU / LSPosed</span>
+              <span class="stat-lbl">Systems &amp; Root Lab</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Interactive Mini-Terminal -->
+        <div class="terminal-card" id="terminal" aria-label="Interactive developer terminal">
+          <div class="terminal-header">
+            <div class="terminal-dots" aria-hidden="true">
+              <span class="dot-r"></span>
+              <span class="dot-y"></span>
+              <span class="dot-g"></span>
+            </div>
+            <span class="terminal-title">termux — itsfrances@github:~</span>
+            <span style="width: 38px;"></span>
+          </div>
+
+          <div class="terminal-body" id="terminalOutput">
+            <div class="term-line"><span class="term-cyan">Welcome to itsfrances@github interactive shell v1.0</span></div>
+            <div class="term-line term-muted">Type <span class="term-cmd">help</span> or click a quick-command chip below.</div>
+          </div>
+
+          <form class="terminal-input-row" id="terminalForm" autocomplete="off">
+            <span>~$</span>
+            <input type="text" id="terminalInput" class="terminal-input" placeholder="try: help, whoami, ls projects, neofetch, stack, socials..." aria-label="Terminal command input" />
+          </form>
+
+          <div class="terminal-chips">
+            <button type="button" class="chip-btn" data-cmd="help">help</button>
+            <button type="button" class="chip-btn" data-cmd="whoami">whoami</button>
+            <button type="button" class="chip-btn" data-cmd="ls projects">ls projects</button>
+            <button type="button" class="chip-btn" data-cmd="neofetch">neofetch</button>
+            <button type="button" class="chip-btn" data-cmd="stack">stack</button>
+            <button type="button" class="chip-btn" data-cmd="socials">socials</button>
+            <button type="button" class="chip-btn" data-cmd="clear">clear</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Featured Projects Section -->
+    <section id="projects" class="reveal">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="section-tag">// Featured Work</span>
+            <h2 class="section-title">Projects &amp; Experiments</h2>
+            <p class="section-desc">Open-source Android apps, kernel &amp; LSPosed labs, C++ mods, and creative pipelines.</p>
+          </div>
+
+          <div class="filter-tabs" role="tablist" aria-label="Filter projects by category">
+            <button class="filter-tab active" data-filter="all" role="tab" aria-selected="true">All</button>
+            <button class="filter-tab" data-filter="android" role="tab" aria-selected="false">Android</button>
+            <button class="filter-tab" data-filter="systems" role="tab" aria-selected="false">Systems/Root</button>
+            <button class="filter-tab" data-filter="cpp" role="tab" aria-selected="false">C++ / Modding</button>
+            <button class="filter-tab" data-filter="creative" role="tab" aria-selected="false">Creative</button>
+          </div>
+        </div>
+
+        <div class="projects-grid">
+          <!-- ProCamera v1.0 -->
+          <article class="spotlight-card project-card featured" data-category="android">
+            <div class="project-top">
+              <div style="display:flex; gap:12px; align-items:center;">
+                <div class="project-icon">PC</div>
+                <div>
+                  <h3 class="project-title">ProCamera v1.0</h3>
+                  <div class="project-repo">bossfrance22-design/ProCamera</div>
+                </div>
+              </div>
+              <span class="project-badge">Open Source</span>
+            </div>
+            <p class="project-desc">
+              Open-source Kotlin &amp; CameraX Android camera app engineered for manual control and crisp mobile imaging. Features RAW capture, live histogram, zebra stripes, independent AE/AF lock, and custom shooting presets.
+            </p>
+            <div class="tag-row">
+              <span class="tag">Kotlin</span>
+              <span class="tag">CameraX</span>
+              <span class="tag">Jetpack Compose</span>
+              <span class="tag">RAW</span>
+            </div>
+          </article>
+
+          <!-- camboost (LSPosed Module) -->
+          <article class="spotlight-card project-card" data-category="systems">
+            <div class="project-top">
+              <div style="display:flex; gap:12px; align-items:center;">
+                <div class="project-icon">CB</div>
+                <div>
+                  <h3 class="project-title">camboost (LSPosed Module)</h3>
+                  <div class="project-repo">LSPosed • Xposed API</div>
+                </div>
+              </div>
+              <span class="project-badge lab">Experimental</span>
+            </div>
+            <p class="project-desc">
+              Experimental LSPosed video enhancement module prototyping custom camera pipeline tweaks and runtime processing overrides on Android.
+            </p>
+            <div class="tag-row">
+              <span class="tag">LSPosed</span>
+              <span class="tag">Android</span>
+              <span class="tag">Camera2</span>
+            </div>
+          </article>
+
+          <!-- KernelSU / android15-6.6 Experiments -->
+          <article class="spotlight-card project-card" data-category="systems">
+            <div class="project-top">
+              <div style="display:flex; gap:12px; align-items:center;">
+                <div class="project-icon">KS</div>
+                <div>
+                  <h3 class="project-title">KernelSU / android15-6.6 Experiments</h3>
+                  <div class="project-repo">kernelsu.ko • SM-A065F</div>
+                </div>
+              </div>
+              <span class="project-badge lab">R&amp;D Lab</span>
+            </div>
+            <p class="project-desc">
+              Custom loadable kernel module (<code>kernelsu.ko</code>) compilation workflows and user-space compatibility testing (iDroid) on Samsung Galaxy A06.
+            </p>
+            <div class="tag-row">
+              <span class="tag">C</span>
+              <span class="tag">KernelSU</span>
+              <span class="tag">android15-6.6</span>
+              <span class="tag">Odin</span>
+            </div>
+          </article>
+
+          <!-- Geode SDK C++ Modding -->
+          <article class="spotlight-card project-card" data-category="cpp">
+            <div class="project-top">
+              <div style="display:flex; gap:12px; align-items:center;">
+                <div class="project-icon">GD</div>
+                <div>
+                  <h3 class="project-title">Geode SDK C++ Modding</h3>
+                  <div class="project-repo">@dev.geode</div>
+                </div>
+              </div>
+              <span class="project-badge lab">Active</span>
+            </div>
+            <p class="project-desc">
+              Exploring Geometry Dash C++ modding via the Geode SDK alongside Demonlist gameplay and custom hooking mechanics.
+            </p>
+            <div class="tag-row">
+              <span class="tag">C++</span>
+              <span class="tag">Geode SDK</span>
+              <span class="tag">Geometry Dash</span>
+            </div>
+          </article>
+
+          <!-- Motion & Velocity Pipeline -->
+          <article class="spotlight-card project-card" data-category="creative">
+            <div class="project-top">
+              <div style="display:flex; gap:12px; align-items:center;">
+                <div class="project-icon">MV</div>
+                <div>
+                  <h3 class="project-title">Motion &amp; Velocity Pipeline</h3>
+                  <div class="project-repo">After Effects • Alight Motion</div>
+                </div>
+              </div>
+              <span class="project-badge">Creative</span>
+            </div>
+            <p class="project-desc">
+              Manual keyframe velocity edits and desktop motion graphics in After Effects 2024, Premiere Pro, and Alight Motion.
+            </p>
+            <div class="tag-row">
+              <span class="tag">After Effects 2024</span>
+              <span class="tag">Premiere Pro</span>
+              <span class="tag">Alight Motion</span>
+            </div>
+          </article>
+
+          <!-- Android SysAdmin & Tooling -->
+          <article class="spotlight-card project-card" data-category="android">
+            <div class="project-top">
+              <div style="display:flex; gap:12px; align-items:center;">
+                <div class="project-icon">SH</div>
+                <div>
+                  <h3 class="project-title">Android SysAdmin &amp; Tooling</h3>
+                  <div class="project-repo">ADB • Termux • Shizuku</div>
+                </div>
+              </div>
+              <span class="project-badge">Tooling</span>
+            </div>
+            <p class="project-desc">
+              ADB shell scripting, Termux workflows, Shizuku, Brevent, and Magisk/Odin setups for power-user Android maintenance and testing.
+            </p>
+            <div class="tag-row">
+              <span class="tag">ADB Shell</span>
+              <span class="tag">Termux</span>
+              <span class="tag">Shizuku</span>
+              <span class="tag">Magisk</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Bento Grid: Stack & Hardware Lab -->
+    <section id="stack" class="reveal">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="section-tag">// Capabilities</span>
+            <h2 class="section-title">Stack &amp; Hardware Lab</h2>
+            <p class="section-desc">Languages, systems &amp; root toolkits, physical test bench, creative suite, and off-the-clock interests.</p>
+          </div>
+        </div>
+
+        <div class="bento-grid">
+          <div class="spotlight-card bento-card bento-6">
+            <span class="bento-label">01 / Development</span>
+            <h3 class="bento-title">Languages &amp; Frameworks</h3>
+            <div class="pill-cloud">
+              <span class="skill-pill">Kotlin</span>
+              <span class="skill-pill">Jetpack Compose</span>
+              <span class="skill-pill">CameraX</span>
+              <span class="skill-pill">C++ (Geode SDK)</span>
+              <span class="skill-pill">Bash / ADB Shell</span>
+              <span class="skill-pill">HTML / CSS / JS</span>
+            </div>
+          </div>
+
+          <div class="spotlight-card bento-card bento-6">
+            <span class="bento-label">02 / Systems</span>
+            <h3 class="bento-title">Systems &amp; Root Toolkit</h3>
+            <div class="pill-cloud">
+              <span class="skill-pill">Termux</span>
+              <span class="skill-pill">Shizuku</span>
+              <span class="skill-pill">LSPosed</span>
+              <span class="skill-pill">KernelSU</span>
+              <span class="skill-pill">Magisk</span>
+              <span class="skill-pill">Odin</span>
+              <span class="skill-pill">MT Manager</span>
+              <span class="skill-pill">Brevent</span>
+              <span class="skill-pill">AdGuard Private DNS</span>
+            </div>
+          </div>
+
+          <div class="spotlight-card bento-card bento-7">
+            <span class="bento-label">03 / Test Bench</span>
+            <h3 class="bento-title">Daily Driver &amp; Test Bench</h3>
+            <div class="hw-list">
+              <div class="hw-item">
+                <span class="hw-name">Samsung Galaxy A06 (4G, SM-A065F)</span>
+                <span class="hw-spec">Android 16 / One UI 8 • LEVEL_3 Camera2 API</span>
+              </div>
+              <div class="hw-item">
+                <span class="hw-name">Samsung Galaxy A32 4G</span>
+                <span class="hw-spec">Magisk rooted testbed</span>
+              </div>
+              <div class="hw-item">
+                <span class="hw-name">Samsung Galaxy A50s</span>
+                <span class="hw-spec">Legacy Android test device</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="spotlight-card bento-card bento-5">
+            <span class="bento-label">04 / Workstation</span>
+            <h3 class="bento-title">Compute Setup</h3>
+            <div class="hw-list">
+              <div class="hw-item">
+                <span class="hw-name">Ryzen 5 5625U Laptop</span>
+                <span class="hw-spec">Upgraded to 32GB DDR4-3200 RAM</span>
+              </div>
+              <div class="hw-item">
+                <span class="hw-name">Windows PC</span>
+                <span class="hw-spec">Desktop editing &amp; build environment</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="spotlight-card bento-card bento-6">
+            <span class="bento-label">05 / Media</span>
+            <h3 class="bento-title">Creative Suite</h3>
+            <div class="pill-cloud">
+              <span class="skill-pill">After Effects 2024</span>
+              <span class="skill-pill">Premiere Pro</span>
+              <span class="skill-pill">Photoshop</span>
+              <span class="skill-pill">Illustrator</span>
+              <span class="skill-pill">InDesign</span>
+              <span class="skill-pill">Alight Motion</span>
+            </div>
+          </div>
+
+          <div class="spotlight-card bento-card bento-6">
+            <span class="bento-label">06 / Off-the-Clock</span>
+            <h3 class="bento-title">Gaming &amp; Chess</h3>
+            <div class="pill-cloud">
+              <span class="skill-pill">Chess (Caro-Kann Defense on Chess.com)</span>
+              <span class="skill-pill">Geometry Dash</span>
+              <span class="skill-pill">Minecraft (Java &amp; Android)</span>
+              <span class="skill-pill">Mobile Legends</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Socials & Contact -->
+    <section id="contact" class="reveal">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="section-tag">// Connect</span>
+            <h2 class="section-title">Socials &amp; Profiles</h2>
+            <p class="section-desc">Find my repositories, mods, edits, and chess matches across the web.</p>
+          </div>
+        </div>
+
+        <div class="socials-grid">
+          <a href="https://github.com/bossfrance22-design" target="_blank" rel="noopener noreferrer" class="spotlight-card social-card">
+            <span class="social-platform">GitHub</span>
+            <span class="social-handle">bossfrance22-design</span>
+            <span class="social-note">Source code &amp; releases ↗</span>
+          </a>
+
+          <a href="https://instagram.com/dev.geode" target="_blank" rel="noopener noreferrer" class="spotlight-card social-card">
+            <span class="social-platform">Instagram</span>
+            <span class="social-handle">@dev.geode</span>
+            <span class="social-note">Modding &amp; dev updates ↗</span>
+          </a>
+
+          <a href="https://tiktok.com/@headcrank" target="_blank" rel="noopener noreferrer" class="spotlight-card social-card">
+            <span class="social-platform">TikTok</span>
+            <span class="social-handle">@headcrank</span>
+            <span class="social-note">Short-form clips &amp; edits ↗</span>
+          </a>
+
+          <a href="https://www.chess.com/member/ItsFrances22" target="_blank" rel="noopener noreferrer" class="spotlight-card social-card">
+            <span class="social-platform">Chess.com</span>
+            <span class="social-handle">ItsFrances22</span>
+            <span class="social-note">Challenge me to a game ↗</span>
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <span>© 2026 <span class="accent">ItsFrances</span> • Single-file index.html</span>
+      <a href="#top" style="color: var(--cyan);">Back to top ↑</a>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      // Mobile menu toggle
+      const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+      const mobileNav = document.getElementById('mobileNav');
+      if (mobileMenuBtn && mobileNav) {
+        mobileMenuBtn.addEventListener('click', () => {
+          mobileNav.classList.toggle('open');
+        });
+        mobileNav.querySelectorAll('a').forEach(link => {
+          link.addEventListener('click', () => mobileNav.classList.remove('open'));
+        });
+      }
+
+      // Dynamic typewriter subtitle
+      const roles = [
+        'Android & Kotlin Developer',
+        'Kernel & LSPosed Tinkerer',
+        'Geode SDK C++ Modder',
+        'Motion Graphics & Editing'
+      ];
+      const typewriterEl = document.getElementById('typewriterText');
+      let roleIdx = 0;
+      let charIdx = roles[0].length;
+      let isDeleting = true;
+
+      function tickTypewriter() {
+        const current = roles[roleIdx];
+        if (isDeleting) {
+          charIdx--;
+          typewriterEl.textContent = current.substring(0, charIdx);
+          if (charIdx === 0) {
+            isDeleting = false;
+            roleIdx = (roleIdx + 1) % roles.length;
+            setTimeout(tickTypewriter, 320);
+            return;
+          }
+          setTimeout(tickTypewriter, 32);
+        } else {
+          charIdx++;
+          typewriterEl.textContent = current.substring(0, charIdx);
+          if (charIdx === current.length) {
+            isDeleting = true;
+            setTimeout(tickTypewriter, 1900);
+            return;
+          }
+          setTimeout(tickTypewriter, 56);
+        }
+      }
+      setTimeout(tickTypewriter, 1600);
+
+      // Interactive Terminal Widget
+      const terminalOutput = document.getElementById('terminalOutput');
+      const terminalForm = document.getElementById('terminalForm');
+      const terminalInput = document.getElementById('terminalInput');
+
+      const commands = {
+        help: () => [
+          '<span class="term-cyan">Available commands:</span>',
+          '  <span class="term-cmd">whoami</span>       — About ItsFrances',
+          '  <span class="term-cmd">ls projects</span>  — Featured repos &amp; lab experiments',
+          '  <span class="term-cmd">neofetch</span>     — System &amp; hardware lab summary',
+          '  <span class="term-cmd">stack</span>        — Languages, systems &amp; root toolkit',
+          '  <span class="term-cmd">socials</span>      — GitHub, Instagram, TikTok, Chess.com',
+          '  <span class="term-cmd">clear</span>        — Clear terminal screen'
+        ],
+        whoami: () => [
+          '<span class="term-cyan">ItsFrances</span> (@bossfrance22-design)',
+          'Android &amp; Kotlin Developer • Kernel &amp; LSPosed Tinkerer',
+          'Geode SDK C++ Modder • Motion Graphics &amp; Editing'
+        ],
+        'ls projects': () => [
+          '<span class="term-cyan">Featured Projects:</span>',
+          'drwxr-xr-x  <span class="term-cmd">ProCamera-v1.0/</span>        Kotlin &amp; CameraX RAW camera app',
+          'drwxr-xr-x  <span class="term-cmd">camboost/</span>              Experimental LSPosed video module',
+          'drwxr-xr-x  <span class="term-cmd">kernelsu-android15/</span>    kernelsu.ko (SM-A065F, 6.6)',
+          'drwxr-xr-x  <span class="term-cmd">geode-cpp-mods/</span>        Geometry Dash C++ modding',
+          'drwxr-xr-x  <span class="term-cmd">motion-velocity/</span>       AE 2024 / Premiere / Alight Motion',
+          'drwxr-xr-x  <span class="term-cmd">android-sysadmin/</span>      ADB, Termux, Shizuku, Magisk'
+        ],
+        neofetch: () => [
+          '<span class="term-cyan">itsfrances@github</span>',
+          '-------------------',
+          '<span class="term-cmd">Host:</span>    Ryzen 5 5625U (32GB DDR4-3200) + Windows PC',
+          '<span class="term-cmd">Devices:</span> Galaxy A06 (A16/One UI 8), A32 4G (Magisk), A50s',
+          '<span class="term-cmd">Shell:</span>   Termux / Bash / ADB Shell',
+          '<span class="term-cmd">Stack:</span>   Kotlin, Compose, CameraX, C++ (Geode SDK)',
+          '<span class="term-cmd">Focus:</span>   Android Internals, KernelSU, LSPosed, Camera2'
+        ],
+        stack: () => [
+          '<span class="term-cyan">Tech Stack &amp; Toolkit:</span>',
+          'Langs:   Kotlin, Jetpack Compose, CameraX, C++, Bash/ADB, HTML/CSS/JS',
+          'Systems: Termux, Shizuku, LSPosed, KernelSU, Magisk, Odin, MT Manager, Brevent',
+          'Suite:   After Effects 2024, Premiere Pro, Photoshop, Illustrator, InDesign, Alight Motion'
+        ],
+        socials: () => [
+          '<span class="term-cyan">Socials &amp; Links:</span>',
+          '• GitHub:    <span class="term-warn">github.com/bossfrance22-design</span>',
+          '• Instagram: <span class="term-warn">@dev.geode</span>',
+          '• TikTok:    <span class="term-warn">@headcrank</span>',
+          '• Chess.com: <span class="term-warn">ItsFrances22</span>'
+        ]
+      };
+
+      function appendLine(html) {
+        const div = document.createElement('div');
+        div.className = 'term-line';
+        div.innerHTML = html;
+        terminalOutput.appendChild(div);
+        terminalOutput.scrollTop = terminalOutput.scrollHeight;
+      }
+
+      function runCommand(raw) {
+        const cmd = raw.trim().toLowerCase();
+        if (!cmd) return;
+        appendLine(`<span class="term-prompt">itsfrances@github:~$</span> <span class="term-cmd">${cmd.replace(/</g, '&lt;')}</span>`);
+        if (cmd === 'clear') {
+          terminalOutput.innerHTML = '';
+          return;
+        }
+        if (commands[cmd]) {
+          commands[cmd]().forEach(line => appendLine(line));
+        } else {
+          appendLine(`<span class="term-warn">command not found:</span> ${cmd.replace(/</g, '&lt;')}. Type <span class="term-cmd">help</span> for options.`);
+        }
+      }
+
+      terminalForm.addEventListener('submit', e => {
+        e.preventDefault();
+        runCommand(terminalInput.value);
+        terminalInput.value = '';
+      });
+
+      document.querySelectorAll('.chip-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          runCommand(btn.getAttribute('data-cmd'));
+          terminalInput.focus();
+        });
+      });
+
+      // Project Category Filter Tabs
+      const filterTabs = document.querySelectorAll('.filter-tab');
+      const projectCards = document.querySelectorAll('.project-card');
+
+      filterTabs.forEach(tab => {
+        tab.addEventListener('click', () => {
+          const filter = tab.getAttribute('data-filter');
+          filterTabs.forEach(t => {
+            t.classList.remove('active');
+            t.setAttribute('aria-selected', 'false');
+          });
+          tab.classList.add('active');
+          tab.setAttribute('aria-selected', 'true');
+
+          projectCards.forEach(card => {
+            const cat = card.getAttribute('data-category');
+            if (filter === 'all' || cat === filter) {
+              card.classList.remove('hidden');
+            } else {
+              card.classList.add('hidden');
+            }
+          });
+        });
+      });
+
+      // Spotlight hover coordinate tracking
+      document.querySelectorAll('.spotlight-card').forEach(card => {
+        card.addEventListener('mousemove', e => {
+          const rect = card.getBoundingClientRect();
+          card.style.setProperty('--mouse-x', `${e.clientX - rect.left}px`);
+          card.style.setProperty('--mouse-y', `${e.clientY - rect.top}px`);
+        });
+      });
+
+      // Smooth Scroll Reveal
+      const reveals = document.querySelectorAll('.reveal');
+      if ('IntersectionObserver' in window) {
+        const observer = new IntersectionObserver(entries => {
+          entries.forEach(entry => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('visible');
+              observer.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.12 });
+        reveals.forEach(el => observer.observe(el));
+      } else {
+        reveals.forEach(el => el.classList.add('visible'));
+      }
+    })();
+  </script>
+</body>
+</html>
